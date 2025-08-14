@@ -89,7 +89,7 @@ data_collator = DataCollatorForLanguageModeling(tokenizer, mlm=False)
 from transformers import Trainer, TrainingArguments
 
 args = TrainingArguments(
-    output_dir="reverse-model-2B",
+    output_dir="reverse-model-fineweb-2B",
     
     # Batch size settings - LEDOM uses global batch size of 1024 sequences
     per_device_train_batch_size=1,  # Micro-batch size per GPU
@@ -105,7 +105,7 @@ args = TrainingArguments(
     
     # Optimizer settings - match LEDOM exactly
     optim="adamw_torch",
-    learning_rate=2e-5,           # Peak learning rate: 2×10⁻⁴ 
+    learning_rate=1.12e-5,           # Whee
     weight_decay=0.1,             # Matches their setting
     adam_beta1=0.9,               # Adam β₁
     adam_beta2=0.95,              # Adam β₂  
